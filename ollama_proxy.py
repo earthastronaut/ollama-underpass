@@ -23,10 +23,43 @@ from typing import Optional
 from datetime import datetime
 from pathlib import Path
 
+# Load .env file if it exists
+def load_env_file(env_path: str = ".env"):
+    """Load environment variables from .env file."""
+    env_file = Path(env_path)
+    if env_file.exists():
+        try:
+            with open(env_file, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    # Skip empty lines and comments
+                    if not line or line.startswith("#"):
+                        continue
+                    # Parse KEY=VALUE format
+                    if "=" in line:
+                        key, value = line.split("=", 1)
+                        key = key.strip()
+                        value = value.strip()
+                        # Remove quotes if present
+                        if value.startswith('"') and value.endswith('"'):
+                            value = value[1:-1]
+                        elif value.startswith("'") and value.endswith("'"):
+                            value = value[1:-1]
+                        # Only set if not already in environment
+                        if key and key not in os.environ:
+                            os.environ[key] = value
+        except Exception as e:
+            print(f"⚠️  Warning: Failed to load .env file: {e}")
+
+# Load .env file (look in script directory and current directory)
+SCRIPT_DIR = Path(__file__).parent.absolute()
+load_env_file(str(SCRIPT_DIR / ".env"))
+load_env_file(".env")  # Also check current directory
+
 # Configuration
-OLLAMA_HOST = "localhost"
-OLLAMA_PORT = 11434
-PROXY_PORT = 8000
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "localhost")
+OLLAMA_PORT = int(os.getenv("OLLAMA_PORT", "11434"))
+PROXY_PORT = int(os.getenv("PROXY_PORT", "8000"))
 OLLAMA_BASE_URL = f"http://{OLLAMA_HOST}:{OLLAMA_PORT}"
 
 # Authentication Key - can be set via environment variable or default

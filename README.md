@@ -54,19 +54,51 @@ Then configure Cursor to use the ngrok HTTPS URL (e.g., `https://abc123.ngrok-fr
 
 ## Configuration
 
+Configuration can be set via environment variables or a `.env` file.
+
+### Using .env File (Recommended)
+
+1. Copy the example file:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Edit `.env` with your settings:
+   ```bash
+   # Ollama connection settings
+   OLLAMA_HOST=localhost
+   OLLAMA_PORT=11434
+   
+   # Proxy server settings
+   PROXY_PORT=8000
+   
+   # Authentication settings
+   AUTH_KEY=your-secret-key-here
+   REQUIRE_AUTH=true
+   ```
+
+The `.env` file is automatically loaded from the script directory or current directory.
+
 ### Environment Variables
 
+You can also set these via environment variables:
+
+- `OLLAMA_HOST`: Ollama hostname (default: `localhost`)
+- `OLLAMA_PORT`: Ollama port (default: `11434`)
+- `PROXY_PORT`: Proxy server port (default: `8000`)
 - `AUTH_KEY`: Bearer token for authentication (default: `/HyLIcna0tRU8be828zVWuOVJ317Rr2s20u5oLVXP3w=`)
 - `REQUIRE_AUTH`: Set to `"false"` to disable authentication (default: `"true"`)
 
 ### Example
 
 ```bash
-# Use custom auth key
-export AUTH_KEY="your-secret-key-here"
+# Using .env file (recommended)
+cp .env.example .env
+# Edit .env, then:
 python3 ollama_proxy.py
 
-# Disable authentication
+# Or use environment variables
+export AUTH_KEY="your-secret-key-here"
 export REQUIRE_AUTH="false"
 python3 ollama_proxy.py
 ```
