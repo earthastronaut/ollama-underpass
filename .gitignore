@@ -1,0 +1,21 @@
+# untracked files
+untracked*
+
+# python
+__pycache__/
+.mypy_cache/
+
+# macos
+.DS_Store
+
+# linux
+.directory
+
+# windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# env
+.env
+
