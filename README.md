@@ -15,13 +15,32 @@ A local proxy server that allows Cursor IDE to connect to Ollama (local LLM) via
    python3 ollama_proxy.py
    ```
 
-3. **Configure Cursor:**
-   - Open Cursor Settings (`Cmd + ,`)
-   - Navigate to **Features** → **AI** or **Models**
-   - Set **API Base URL**: `http://localhost:8000/v1`
-   - Set **API Key**: `/HyLIcna0tRU8be828zVWuOVJ317Rr2s20u5oLVXP3w=` (or any value if auth is disabled)
-   - Set **Model**: `llama2` (or your installed model)
-   - **Restart Cursor**
+3. **Configure Cursor to use the proxy as an OpenAI URL:**
+   
+   a. **Open Cursor Settings:**
+      - Press `Cmd + ,` (macOS) or `Ctrl + ,` (Windows/Linux)
+      - Or go to **Cursor** → **Settings** (macOS) or **File** → **Preferences** → **Settings** (Windows/Linux)
+   
+   b. **Navigate to AI/Models settings:**
+      - Go to **Features** → **AI** or **Models** (location may vary by Cursor version)
+      - Look for **OpenAI API Base URL** or **Custom API Endpoint** field
+   
+   c. **Configure the OpenAI-compatible endpoint:**
+      - **API Base URL**: `http://localhost:8000/v1`
+        - ⚠️ **Important**: Include `/v1` at the end
+        - This tells Cursor to use the OpenAI-compatible API format
+      
+      - **API Key**: `/HyLIcna0tRU8be828zVWuOVJ317Rr2s20u5oLVXP3w=`
+        - Use the default key shown above, or any value if authentication is disabled
+        - The proxy accepts Bearer token authentication
+      
+      - **Model**: `llama2` (or your installed model name)
+        - Use the exact model name from `ollama list` (e.g., `llama2`, `mistral`, `codellama`)
+        - Don't include `:latest` suffix
+   
+   d. **Save and restart:**
+      - Save your settings
+      - **Restart Cursor** completely (quit and reopen) for changes to take effect
 
 4. **Verify installation:**
    ```bash
@@ -41,7 +60,21 @@ python3 ollama_proxy.py  # Terminal 1
 ngrok http 8000          # Terminal 2
 ```
 
-Then configure Cursor to use the ngrok HTTPS URL (e.g., `https://abc123.ngrok-free.app/v1`).
+Then configure Cursor to use the ngrok HTTPS URL:
+
+1. **Get your ngrok URL:**
+   - After starting ngrok, you'll see output like: `Forwarding https://abc123.ngrok-free.app -> http://localhost:8000`
+   - Copy the HTTPS URL (e.g., `https://abc123.ngrok-free.app`)
+
+2. **Configure Cursor:**
+   - Open Cursor Settings (`Cmd + ,` or `Ctrl + ,`)
+   - Navigate to **Features** → **AI** or **Models**
+   - Set **API Base URL**: `https://YOUR-NGROK-URL.ngrok-free.app/v1`
+     - Replace `YOUR-NGROK-URL` with your actual ngrok URL
+     - ⚠️ **Important**: Use HTTPS (not HTTP) and include `/v1` at the end
+   - Set **API Key**: `/HyLIcna0tRU8be828zVWuOVJ317Rr2s20u5oLVXP3w=` (or your AUTH_KEY)
+   - Set **Model**: `llama2` (or your installed model)
+   - **Restart Cursor** after making changes
 
 ## Features
 
